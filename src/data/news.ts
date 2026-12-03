@@ -1,3 +1,4 @@
+import { spyUpdate } from "./news-spy-update";
 import { miniLaunch } from "./news-mini-launch";
 import { findTheSpy } from "./catalog";
 import { novemberArticles } from './news-studio-november';
@@ -21,15 +22,20 @@ export interface NewsArticle {
   actions?: { href: string; label: Copy }[];
   metaDescription?: Copy;
   summary: Copy;
-  illustration: ImageMetadata;
+  illustration: ImageMetadata | Record<Locale, ImageMetadata>;
   illustrationAlt?: Copy;
   illustrationFit?: 'contain' | 'landscape';
   coverTitle: string;
   sections: { title: Copy; body: Copy; closing?: Copy; images?: { src: ImageMetadata; alt: Copy }[]; bullets?: Record<Locale, string[]> }[];
 }
 
+export function newsArt(article: NewsArticle, locale: Locale): ImageMetadata {
+  return "src" in article.illustration ? article.illustration : article.illustration[locale];
+}
+
 // Publication dates belong to the articles, not to the date of each site build.
 const stories: NewsArticle[] = [
+  spyUpdate,
   ...miniLaunch,
   ...novemberArticles,
   {

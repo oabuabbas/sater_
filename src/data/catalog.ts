@@ -1,8 +1,11 @@
 import { games, tools, type Product } from "./products";
 import spyIcon from "~/assets/games/find-the-spy.png";
 
+import spyFeatureAr from "~/assets/games/spy-110/feature-ar.webp";
+import spyFeatureEn from "~/assets/games/spy-110/feature-en.webp";
 import drawIcon from "~/assets/games/lucky-draw.png";
 
+export const spyFeature = { ar: spyFeatureAr, en: spyFeatureEn };
 export const miniStoreUrl = "https://play.google.com/store/apps/dev?id=8928859979825194257";
 
 export const findTheSpy: Product = {

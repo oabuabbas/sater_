@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import Band from '~/components/Band.astro';
 import NewsCards from '~/components/NewsCards.astro';
-import { newsCopy, newsFor, newsDate, type NewsArticle } from '~/data/news';
+import { newsArt, newsCopy, newsFor, newsDate, type NewsArticle } from '~/data/news';
 import { catalog, findTheSpy } from '~/data/catalog';
 import { games, type Locale } from '~/data/products';
 import { localizePath } from '~/i18n/ui';
 interface Props { locale: Locale; article: NewsArticle }
 const { locale, article } = Astro.props;
 const copy = newsCopy[locale];
+const illustration = newsArt(article, locale);
 const product = catalog.find(p => p.slug === article.product);
 const isGame = article.product === 'khamen' || article.product === findTheSpy.slug || games.some(p => p.slug === article.product);
 const candidates = newsFor(article.product).filter(item => item.slug !== article.slug);
@@ -23,12 +24,12 @@ const articleUrl = new URL(localizePath(`/news/${article.slug}`,locale),Astro.si
 const structuredArticle = {
   '@type':'NewsArticle','@id':articleUrl+'#article',headline:article.title[locale],
   description:(article.metaDescription ?? article.summary)[locale],datePublished:article.date,inLanguage:locale,
-  image:new URL(article.illustration.src,Astro.site!).href,
+  image:new URL(illustration.src,Astro.site!).href,
   author:{'@type':'Organization',name:'SATER',url:Astro.site!.href},
   publisher:{'@id':new URL('/#studio',Astro.site!).href},mainEntityOfPage:{'@id':articleUrl+'#page'},
 };
 ---
-<Base locale={locale} title={article.title[locale]} description={(article.metaDescription ?? article.summary)[locale]} path={`/news/${article.slug}`} shareImage={article.illustration.src} structuredData={[structuredArticle]}>
+<Base locale={locale} title={article.title[locale]} description={(article.metaDescription ?? article.summary)[locale]} path={`/news/${article.slug}`} shareImage={illustration.src} structuredData={[structuredArticle]}>
   <Band tone="raised">
     <header class:list={['article-head', {'landscape-head': article.illustrationFit === 'landscape'}]}>
       <div>
@@ -38,7 +39,7 @@ const structuredArticle = {
         <p class="lede">{article.summary[locale]}</p>
         {product && <a class="product" href={localizePath(`/news/topics/${product.slug}`, locale)}>{product.localizedName?.[locale] ?? product.name}</a>}
       </div>
-      <div class:list={['portrait', { contained: article.illustrationFit === 'contain', landscape: article.illustrationFit === 'landscape' }]}><Image src={article.illustration} alt={article.illustrationAlt?.[locale] ?? (locale === 'ar' ? `مرشد ${product?.name ?? 'SATER'}` : `${product?.name ?? 'SATER'} guide`)} width={article.illustrationFit === 'landscape' ? 1024 : 360} loading="eager" /></div>
+      <div class:list={['portrait', { contained: article.illustrationFit === 'contain', landscape: article.illustrationFit === 'landscape' }]}><Image src={illustration} alt={article.illustrationAlt?.[locale] ?? (locale === 'ar' ? `مرشد ${product?.name ?? 'SATER'}` : `${product?.name ?? 'SATER'} guide`)} width={article.illustrationFit === 'landscape' ? 1024 : 360} loading="eager" /></div>
     </header>
   </Band>
   <Band>

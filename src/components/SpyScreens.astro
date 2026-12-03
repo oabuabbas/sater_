@@ -1,0 +1,46 @@
+---
+import type { Locale } from "~/data/products";
+import { localizePath } from "~/i18n/ui";
+import { spyUpdate } from "~/data/news-spy-update";
+import topicsAr from "~/assets/games/spy-110/topics-ar.webp";
+import topicsEn from "~/assets/games/spy-110/topics-en.webp";
+import tableAr from "~/assets/games/spy-110/table-ar.webp";
+import tableEn from "~/assets/games/spy-110/table-en.webp";
+import optionsAr from "~/assets/games/spy-110/options-ar.webp";
+import optionsEn from "~/assets/games/spy-110/options-en.webp";
+import squadsAr from "~/assets/games/spy-110/squads-ar.webp";
+import squadsEn from "~/assets/games/spy-110/squads-en.webp";
+
+interface Props { locale: Locale }
+const {locale} = Astro.props;
+const ar = locale === "ar";
+const screens = [
+  { image: ar ? topicsAr : topicsEn, caption: ar ? "اختيار الفئة والبحث في المفضّلة" : "Choose a topic or browse favourites" },
+  { image: ar ? tableAr : tableEn, caption: ar ? "تجهيز الطاولة وأسماء اللاعبين" : "Set up the table and player names" },
+  { image: ar ? optionsAr : optionsEn, caption: ar ? "تفعيل المهرّج من خيارات الجولة" : "Enable the Jester in Round Options" },
+  { image: ar ? squadsAr : squadsEn, caption: ar ? "مجموعات الأصدقاء وخيارات التخصيص" : "Photo squads and customisation" },
+];
+---
+<section id="screens" aria-labelledby="update-title">
+  <h2 id="update-title">{ar ? "داخل تحديث 1.1.0" : "Inside the 1.1.0 update"}</h2>
+  <p>{spyUpdate.summary[locale]}</p>
+  <a class="story" href={localizePath("/news/" + spyUpdate.slug,locale)}>{ar ? "اقرأ تفاصيل التحديث" : "Read the update preview"}</a>
+  <div class="screens">
+    {screens.map(({image,caption}) => (
+      <a href={image.src} aria-label={(ar ? "تكبير صورة " : "Enlarge image of ") + caption}>
+        <img src={image.src} width={image.width} height={image.height} loading="lazy" alt=""/>
+        <span>{caption}</span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  section {width:var(--col); margin:auto; padding-block:clamp(2rem,4vw,4rem); border-block-start:1px solid var(--edge)}
+  h2 {font-size:clamp(1.65rem,3vw,2.6rem);margin-bottom:.75rem}
+  p {max-width:65ch;line-height:1.85}
+  .story {display:inline-block;margin-block:.9rem 1.5rem;text-decoration:underline;text-underline-offset:.3em}
+  .screens {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem)}
+  img {width:100%;height:auto;border-radius:6px;margin-bottom:.5rem}
+  .screens a:hover span {text-decoration:underline}
+  @media(max-width:750px){.screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

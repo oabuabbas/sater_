@@ -4,7 +4,8 @@ import SaterRunner from "./SaterRunner.astro";
 import harbor from "~/assets/home/aurelis-harbor.jpg";
 import tamScreen from "~/assets/home/tam-screen.webp";
 import chairmanScreen from "~/assets/home/chairman-screen.webp";
-import { collections, findTheSpy } from "~/data/catalog";
+import { spyUpdate } from "~/data/news-spy-update";
+import { collections, findTheSpy, spyFeature } from "~/data/catalog";
 import { newsFor, newsDate, newsCopy } from "~/data/news";
 import { localizePath } from "~/i18n/ui";
 import type { Locale } from "~/data/products";
@@ -39,8 +40,14 @@ const stories = newsFor().slice(0,3);
 <div class="edition">
   <aside class="launch-strip" aria-label={ar ? "جديد سطر" : "New at SATER"}>
     <Image src={findTheSpy.icon} width={52} height={52} alt=""/>
-    <div><strong>{ar ? "برا السالفة على Google Play" : "Find the Spy is on Google Play"}</strong><p>{ar ? "أول ألعاب SATER mini المستقلة للجلسات." : "The first standalone SATER mini party game."}</p></div>
-    <nav><a href={link("/news/find-the-spy-on-google-play")}>{ar ? "إعلان اللعبة" : "Game announcement"}</a><a href={link("/news/introducing-sater-mini")}>{ar ? "عن SATER mini" : "Introducing SATER mini"}</a></nav>
+    <div>
+      <strong>{ar ? "نظرة على تحديث برا السالفة 1.1.0" : "A preview of Find the Spy 1.1.0"}</strong>
+      <p>{ar ? "دور المهرّج، وتجهيز الجولة بخطوتين، ومجموعات الأصدقاء بالصور." : "The Jester role, two-step setup and photo squads."}</p>
+    </div>
+    <nav>
+      <a href={link("/news/" + spyUpdate.slug)}>{ar ? "تفاصيل التحديث" : "Update details"}</a>
+      <a href={link("/find-the-spy") + "#screens"}>{ar ? "صور اللعبة" : "Game screens"}</a>
+    </nav>
   </aside>
   <section id="products" aria-labelledby="work-title">
     <div class="section-head"><h2 id="work-title">{ar ? "أعمال سطر" : "Our work"}</h2>
@@ -50,11 +57,13 @@ const stories = newsFor().slice(0,3);
     </div>
     {collections.map(group => (
       <div id={"collection-" + group.key} class="collection" data-group={group.key}>
-        {group.items.map(product => (
+        {group.items.map(product => {
+          const cover = product.slug === findTheSpy.slug ? spyFeature[locale] : product.feature;
+          return (
           <article class="product">
             <a class="feature" href={link("/" + product.slug)}>
-              <div class:list={["cover", {"mini-art": !product.feature}]} style={{"--ground":product.ground}}>
-                <Image src={product.feature ?? product.icon} alt="" width={product.feature ? 840 : 190} format="webp" quality={85}/>
+              <div class:list={["cover", {"mini-art": !cover}]} style={{"--ground":product.ground}}>
+                <Image src={cover ?? product.icon} alt="" width={cover ? 840 : 190} format="webp" quality={85}/>
               </div>
               <div class="details">
                 <p class="availability"><i class:list={[product.status]}></i>{product.status === "live" ? (ar ? "متاح الآن" : "Available now") : (ar ? "قيد التطوير" : "In development")}</p>
@@ -70,7 +79,8 @@ const stories = newsFor().slice(0,3);
               </dialog>
             </div>}
           </article>
-        ))}
+          );
+        })}
       </div>
     ))}
   </section>
@@ -106,7 +116,7 @@ const stories = newsFor().slice(0,3);
   }
 </script>
 <style>
-  .launch-strip{display:flex;align-items:center;gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--edge)}.launch-strip img{border-radius:9px}.launch-strip p{font-size:.91rem;color:var(--fg-dim)}.launch-strip nav{display:flex;align-items:center;gap:1.4rem;margin-inline-start:auto}.launch-strip a{font-size:.95rem;text-decoration:underline;text-underline-offset:.25em}@media(max-width:650px){.launch-strip{flex-wrap:wrap;gap:.65rem .85rem}.launch-strip nav{flex-basis:100%;margin:0}.launch-strip img{width:42px;height:42px}}
+  .launch-strip{display:flex;align-items:center;gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--edge)}.launch-strip img{border-radius:9px}.launch-strip div{flex:1 1 13rem}.launch-strip p{font-size:.91rem;color:var(--fg-dim)}.launch-strip nav{display:flex;align-items:center;gap:1.4rem;margin-inline-start:auto}.launch-strip a{font-size:.95rem;text-decoration:underline;text-underline-offset:.25em}@media(max-width:650px){.launch-strip{flex-wrap:wrap;gap:.65rem .85rem}.launch-strip nav{flex-basis:100%;margin:0}.launch-strip img{width:42px;height:42px}}
   .hero { isolation:isolate; position:relative; overflow:hidden; background:#10231f; color:#faf6e9; }
   .hero .panorama { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 57%; z-index:-3; }
   .veil { position:absolute; inset:0; z-index:-1; background:linear-gradient(to left,#0d201c 2%,rgba(11,32,28,.97) 18%,rgba(11,32,28,.85) 33%,rgba(11,32,28,.12) 65%,transparent 85%),linear-gradient(0deg,rgba(8,20,20,.78),transparent 37%); }

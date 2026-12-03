@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
+import SpyScreens from "~/components/SpyScreens.astro";
 import Base from "~/layouts/Base.astro";
-import { findTheSpy, miniProducts, miniStoreUrl } from "~/data/catalog";
+import { findTheSpy, miniProducts, miniStoreUrl, spyFeature } from "~/data/catalog";
 import miniCover from "~/assets/brand/sater-mini-launch.webp";
 import type { Locale } from "~/data/products";
 import { localizePath } from "~/i18n/ui";
@@ -15,12 +16,12 @@ const title = game ? (ar ? "برا السالفة · Find the Spy" : "Find the S
 const description = game
   ? (ar ? "لعبة جلسات على هاتف واحد. بينكم لاعب يجهل الكلمة، فهل تكتشفونه؟ متاحة الآن على أندرويد." : "A party game on one phone. One player doesn’t know the secret word. Can your group spot the spy? Available on Android.")
   : (ar ? "ألعاب وأدوات للجلسات من سطر. العبوا «برا السالفة»، وتعرّفوا على أداة القرعة Lucky Draw قيد التطوير." : "Standalone party games and tools from SATER. Play Find the Spy and discover Lucky Draw, our draw tool in development.");
-const art = game ? findTheSpy.icon : miniCover;
+const art = game ? spyFeature[locale] : miniCover;
 const path = game ? "/find-the-spy" : "/sater-mini";
 const schema = game ? [{
   "@type":"MobileApplication", "@id":new URL(link(path)+"#app",Astro.site).href,
   name:"Find the Spy", alternateName:"برا السالفة", operatingSystem:"Android", applicationCategory:"GameApplication",
-  installUrl:findTheSpy.storeUrl, image:new URL(art.src,Astro.site).href,
+  installUrl:findTheSpy.storeUrl, image:new URL(findTheSpy.icon.src,Astro.site).href,
 }] : [];
 ---
 <Base locale={locale} path={path} title={title} description={description} shareImage={art.src} structuredData={schema}>
@@ -32,7 +33,7 @@ const schema = game ? [{
         <p>{description}</p>
         <a class="action" href={game ? findTheSpy.storeUrl : miniStoreUrl}>{game ? (ar ? "نزّل اللعبة من Google Play" : "Get the game on Google Play") : (ar ? "تصفّح المجموعة على Google Play" : "Browse the collection on Google Play")}</a>
       </div>
-      <figure><Image src={art} width={game ? 480 : 900} alt={game ? (ar ? "الشعار الرسمي للعبة برا السالفة" : "Official Find the Spy icon") : "SATER mini"} loading="eager"/></figure>
+      <figure><Image src={art} width={game ? 1024 : 900} alt={game ? (ar ? "برا السالفة، لعبة جلسات على هاتف واحد لعدد من 3 إلى 12 لاعبًا" : "Find the Spy, a one-phone party game for 3 to 12 players") : "SATER mini"} loading="eager"/></figure>
     </div>
   </section>
   <section class="wrap spread">
@@ -42,6 +43,7 @@ const schema = game ? [{
       <a class="text-link" href={link(game ? "/news/find-the-spy-on-google-play" : "/news/introducing-sater-mini")}>{game ? (ar ? "اقرأ إعلان إطلاق اللعبة" : "Read the launch announcement") : (ar ? "اقرأ إعلان SATER mini" : "Read the SATER mini announcement")}</a>
     </div>
   </section>
+  {game && <SpyScreens locale={locale}/>}
   <div class="wrap ending">
     {game ? <nav aria-label={ar ? "معلومات اللعبة" : "Game information"}>
       <a href={link("/sater-mini")}>SATER mini</a>
@@ -74,7 +76,6 @@ const schema = game ? [{
   .spy .action {background:#ffcf20;color:#15130b}
   figure {margin:0;display:grid;place-items:center}
   figure img {width:100%;height:auto;border-radius:5px}
-  .spy figure img {width:min(72%,22rem);border-radius:15%}
   .spread {align-items:baseline}
   h2 {font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.4}
   .text-link {display:inline-block;margin-top:1rem}
@@ -86,5 +87,5 @@ const schema = game ? [{
   .first-game img {border-radius:10px}
   .first-game small,.first-game p {color:var(--fg-dim)}
   .first-game span {margin-inline-start:auto;text-decoration:underline;text-underline-offset:.3em}
-  @media(max-width:680px){.lead,.spread{grid-template-columns:1fr;gap:1.5rem}.lead{padding-block:2rem}.spy figure img{width:10rem}.lead figure{justify-items:start}.lead figure img{max-width:23rem}.first-game{gap:1rem}.first-game img{width:64px}.first-game span{margin-inline-start:0}}
+  @media(max-width:680px){.lead,.spread{grid-template-columns:1fr;gap:1.5rem}.lead{padding-block:2rem}.lead figure{justify-items:start}.lead figure img{max-width:23rem}.first-game{gap:1rem}.first-game img{width:64px}.first-game span{margin-inline-start:0}}
 </style>

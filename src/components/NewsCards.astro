@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { newsCopy, newsDate, type NewsArticle } from '~/data/news';
+import { newsArt, newsCopy, newsDate, type NewsArticle } from '~/data/news';
 import { localizePath } from '~/i18n/ui';
 import { catalog } from '~/data/catalog';
 import { type Locale } from '~/data/products';
@@ -9,12 +9,12 @@ const { articles, locale } = Astro.props;
 const copy = newsCopy[locale];
 ---
 <div class="news-cards">
-  {articles.map(article => <article class:list={['news-card', article.kind, { "spy-launch": article.product === "find-the-spy", 'contain-art': article.illustrationFit === 'contain', 'landscape-art': article.illustrationFit === 'landscape' }]}>
+  {articles.map(article => <article class:list={['news-card', article.kind, { "spy-launch": article.product === "find-the-spy" && article.kind === "launch", 'contain-art': article.illustrationFit === 'contain', 'landscape-art': article.illustrationFit === 'landscape' }]}>
     <a class="story" href={localizePath(`/news/${article.slug}`, locale)}>
       <div class="art" aria-hidden="true">
         <span class="edition">{article.kind.toUpperCase()}</span>
         <span class="art-title">{article.coverTitle}<small>{catalog.find(p => p.slug === article.product)?.name ?? 'SATER'}</small></span>
-        <Image src={article.illustration} alt="" width={article.illustrationFit === 'landscape' ? 640 : 290} loading="lazy" />
+        <Image src={newsArt(article, locale)} alt="" width={article.illustrationFit === 'landscape' ? 640 : 290} loading="lazy" />
       </div>
       <div class="copy">
         <p class="meta"><span>{copy[article.kind]}</span><time datetime={article.date}>{newsDate(article.date, locale)}</time></p>
