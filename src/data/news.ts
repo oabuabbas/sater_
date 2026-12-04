@@ -1,3 +1,4 @@
+import { tamUpdate } from "./news-tam-update";
 import { spyUpdate } from "./news-spy-update";
 import { miniLaunch } from "./news-mini-launch";
 import { findTheSpy } from "./catalog";
@@ -35,6 +36,7 @@ export function newsArt(article: NewsArticle, locale: Locale): ImageMetadata {
 
 // Publication dates belong to the articles, not to the date of each site build.
 const stories: NewsArticle[] = [
+  tamUpdate,
   spyUpdate,
   ...miniLaunch,
   ...novemberArticles,

@@ -5,6 +5,7 @@
 
 import { Image } from "astro:assets";
 import Band from "~/components/Band.astro";
+import TamScreens from "~/components/TamScreens.astro";
 import NewsSection from "~/components/NewsSection.astro";
 import ProductLine, { type ProductLineItem } from "~/components/ProductLine.astro";
 import { tools, type Locale } from "~/data/products";
@@ -45,6 +46,8 @@ const line: ProductLineItem[] = [
     <Image class="packshot" src={product.feature ?? product.icon} width={1024} alt={product.localizedName?.[locale] ?? product.name} loading="eager" />
   </div>
 </Band>
+
+{slug === "tam" && <TamScreens locale={locale} />}
 
 <Band tone="raised">
   <div class="product-origin" style={`--accent:${product.accent}`}>

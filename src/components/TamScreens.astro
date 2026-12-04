@@ -1,0 +1,29 @@
+---
+import type { Locale } from "~/data/products";
+import { tamUpdate } from "~/data/news-tam-update";
+import UpdateScreens from "./UpdateScreens.astro";
+import plans from "~/assets/products/tam-120/plans-ar.webp";
+import orchard from "~/assets/products/tam-120/orchard-ar.webp";
+import tasks from "~/assets/products/tam-120/tasks-en.webp";
+import trees from "~/assets/products/tam-120/trees-en.webp";
+import dinoAr from "~/assets/products/tam-120/dino-ar.webp";
+import dinoEn from "~/assets/products/tam-120/dino-en.webp";
+import awardsAr from "~/assets/products/tam-120/awards-ar.webp";
+import awardsEn from "~/assets/products/tam-120/awards-en.webp";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const screens = ar ? [
+  { image: plans, caption: "اختيار خطة العمل في مركز التركيز" },
+  { image: orchard, caption: "البستان وأنواع الأشجار" },
+  { image: dinoAr, caption: "لعبة الديناصور" },
+  { image: awardsAr, caption: "قاعة الإنجازات وتصفية النتائج" },
+] : [
+  { image: tasks, caption: "Your daily tasks" },
+  { image: trees, caption: "Tree types and growth stages" },
+  { image: dinoEn, caption: "Dino Break" },
+  { image: awardsEn, caption: "Hall of Fame and achievement filters" },
+];
+---
+<UpdateScreens locale={locale} title={ar ? "داخل تحديث 1.2.0" : "Inside the 1.2.0 update"} article={tamUpdate} screens={screens} />

@@ -2,9 +2,11 @@
 import { Image } from "astro:assets";
 import SaterRunner from "./SaterRunner.astro";
 import harbor from "~/assets/home/aurelis-harbor.jpg";
-import tamScreen from "~/assets/home/tam-screen.webp";
+import tasksAr from "~/assets/products/tam-120/tasks-ar.webp";
+import tasksEn from "~/assets/products/tam-120/tasks-en.webp";
+import { tools } from "~/data/products";
 import chairmanScreen from "~/assets/home/chairman-screen.webp";
-import { spyUpdate } from "~/data/news-spy-update";
+import { tamUpdate } from "~/data/news-tam-update";
 import { collections, findTheSpy, spyFeature } from "~/data/catalog";
 import { newsFor, newsDate, newsCopy } from "~/data/news";
 import { localizePath } from "~/i18n/ui";
@@ -14,8 +16,9 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 const link = (path: string) => localizePath(path, locale);
+const tam = tools.find(product => product.slug === tamUpdate.product)!;
 const screens: Record<string,{ image: ImageMetadata; label: string }> = {
-  tam: { image: tamScreen, label: ar ? "شاشة المهام" : "Task screen" },
+  tam: { image: ar ? tasksAr : tasksEn, label: ar ? "شاشة المهام" : "Task screen" },
   "studio-chairman": { image: chairmanScreen, label: ar ? "شاشة الإنتاج" : "Production screen" },
 };
 const stories = newsFor().slice(0,3);
@@ -39,14 +42,14 @@ const stories = newsFor().slice(0,3);
 </section>
 <div class="edition">
   <aside class="launch-strip" aria-label={ar ? "جديد سطر" : "New at SATER"}>
-    <Image src={findTheSpy.icon} width={52} height={52} alt=""/>
+    <Image src={tam.icon} width={52} height={52} alt=""/>
     <div>
-      <strong>{ar ? "نظرة على تحديث برا السالفة 1.1.0" : "A preview of Find the Spy 1.1.0"}</strong>
-      <p>{ar ? "دور المهرّج، وتجهيز الجولة بخطوتين، ومجموعات الأصدقاء بالصور." : "The Jester role, two-step setup and photo squads."}</p>
+      <strong>{ar ? "نظرة على تحديث تَمّ 1.2.0" : "A look at TAM 1.2.0"}</strong>
+      <p>{ar ? "ست خطط للتركيز، وشجرة تثمر مع اكتمال الجولة، واستراحة ديناصور." : "Six focus plans, a growing orchard and a 40-second Dino Break."}</p>
     </div>
     <nav>
-      <a href={link("/news/" + spyUpdate.slug)}>{ar ? "تفاصيل التحديث" : "Update details"}</a>
-      <a href={link("/find-the-spy") + "#screens"}>{ar ? "صور اللعبة" : "Game screens"}</a>
+      <a href={link("/news/" + tamUpdate.slug)}>{ar ? "تفاصيل التحديث" : "Update details"}</a>
+      <a href={link("/tam") + "#screens"}>{ar ? "صور التطبيق" : "App screens"}</a>
     </nav>
   </aside>
   <section id="products" aria-labelledby="work-title">

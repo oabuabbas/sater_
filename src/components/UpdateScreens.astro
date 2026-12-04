@@ -1,0 +1,37 @@
+---
+import type { Locale } from "~/data/products";
+import type { NewsArticle } from "~/data/news";
+import { localizePath } from "~/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  article: NewsArticle;
+  screens: { image: ImageMetadata; caption: string }[];
+}
+const { locale, title, article, screens } = Astro.props;
+const ar = locale === "ar";
+---
+<section id="screens" aria-labelledby="update-title">
+  <h2 id="update-title">{title}</h2>
+  <p>{article.summary[locale]}</p>
+  <a class="story" href={localizePath("/news/" + article.slug,locale)}>{ar ? "اقرأ تفاصيل التحديث" : "Read the update preview"}</a>
+  <div class="screens">
+    {screens.map(({image,caption}) => (
+      <a href={image.src} aria-label={(ar ? "تكبير صورة " : "Enlarge image of ") + caption}>
+        <img src={image.src} width={image.width} height={image.height} loading="lazy" alt=""/>
+        <span>{caption}</span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  section {width:var(--col); margin:auto; padding-block:clamp(2rem,4vw,4rem); border-block-start:1px solid var(--edge)}
+  h2 {font-size:clamp(1.65rem,3vw,2.6rem);margin-bottom:.75rem}
+  p {max-width:65ch;line-height:1.85}
+  .story {display:inline-block;margin-block:.9rem 1.5rem;text-decoration:underline;text-underline-offset:.3em}
+  .screens {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem)}
+  img {width:100%;height:auto;border-radius:6px;margin-bottom:.5rem}
+  .screens a:hover span {text-decoration:underline}
+  @media(max-width:750px){.screens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
